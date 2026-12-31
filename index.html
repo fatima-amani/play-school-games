@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainbow Play School</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:#28335a;background:linear-gradient(150deg,#d8f5ff,#fff0d2 52%,#f7dfff);min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible{outline:4px solid #5935bd;outline-offset:4px}.shell{max-width:960px;margin:auto;padding:20px 16px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;font-size:clamp(18px,4vw,30px)}.pill{background:white;border-radius:30px;padding:10px 16px;font-weight:800;box-shadow:0 3px 0 #00000012}.hero{text-align:center;padding:22px 4px 12px}.mascot{font-size:72px;line-height:1.2;display:inline-block;filter:drop-shadow(0 5px 0 #0001)}h1{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:8px 0;color:#5634a3}p{margin:8px 0;font-size:clamp(16px,3vw,22px)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.tile,.choice,.action{border-radius:24px;box-shadow:0 5px 0 #0002;transition:transform .12s; font-weight:850}.tile:active,.choice:active,.action:active{transform:translateY(4px);box-shadow:none}.tile{min-height:135px;padding:12px 6px;font-size:clamp(15px,3vw,24px)}.icon{display:block;font-size:clamp(35px,7vw,60px);line-height:1.3}.panel{background:#fffdf8;border:3px solid white;border-radius:32px;box-shadow:0 8px 0 #55478b20;padding:clamp(14px,4vw,32px);text-align:center;margin-top:18px}.choices{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:22px 0}.choice{background:#e6e2ff;border:3px solid white;min-width:85px;min-height:88px;padding:12px 20px;font-size:clamp(30px,7vw,54px)}.choice:nth-child(3n+2){background:#ffdfab}.choice:nth-child(3n){background:#bceee1}.choice small{display:block;font-size:15px}.prompt{font-size:clamp(23px,5vw,38px);font-weight:900;margin:14px 0}.action{background:#6544c5;color:white;padding:12px 20px;font-size:18px;border-radius:20px}.soft{background:white;color:#493881}.bar{height:12px;background:#e5def9;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;background:#7ad5a7;transition:width .3s}.feedback{min-height:36px;font-weight:850;font-size:22px;color:#33734c}.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.trace{position:relative;width:min(280px,100%);height:180px;margin:10px auto;border:3px dashed #b9a6e9;border-radius:18px;background:#faf7ff;overflow:hidden}.guide{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:900;color:#d7cbed;pointer-events:none}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match button{min-height:62px;font-size:32px}.selected{outline:4px solid #6744c5}.muted{font-size:14px;color:#615d77}.hidden{display:none!important}@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:106px}.shell{padding:12px}.choice{min-width:70px;padding:8px 12px;min-height:70px}}
+
+/* Picture first play */
+.brand{font-size:clamp(18px,4vw,30px)}
+#home .hero{padding:14px 0}.tile{min-height:145px;font-size:clamp(16px,3vw,24px)}
+.tile .icon{font-size:clamp(56px,12vw,90px)}
+#home h1,#home .hero p,#home .muted{display:none}
+#game .prompt:first-child{font-size:clamp(48px,10vw,76px)}
+#game .feedback{font-size:32px}
+#game .choice{min-width:100px;min-height:100px}
+#game .action{font-size:clamp(16px,3vw,22px);min-width:55px}
+#game .prompt:not(:first-child){font-size:clamp(36px,8vw,60px)}
+.syllabus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.syllabusItem{background:#e6e2ff;border-radius:20px;padding:18px 12px;min-height:76px;font-weight:800;font-size:clamp(16px,3vw,22px);box-shadow:0 4px 0 #0002}.syllabusItem:nth-child(3n+2){background:#ffdfab}.syllabusItem:nth-child(3n){background:#bceee1}@media(max-width:500px){.syllabus{grid-template-columns:1fr}}
+.videoBox{width:min(720px,100%);aspect-ratio:16/9;margin:18px auto;background:#eee5ff;border-radius:20px;overflow:hidden;display:grid;place-items:center}.videoBox:empty::after{content:"🎵";font-size:72px}.videoBox iframe{width:100%;height:100%;border:0}.videoForm{display:flex;align-items:end;justify-content:center;gap:10px;flex-wrap:wrap}.videoForm label{display:grid;text-align:left;gap:6px;font-weight:700}.videoForm input{padding:12px;border:2px solid #c6b5f3;border-radius:12px;font:inherit;max-width:100%}
+
+.questionLabel{font-size:clamp(22px,4vw,32px);font-weight:850;margin:20px 0 16px;color:#28335a}
+.matchBoard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,12vw,120px);width:min(760px,100%);margin:18px auto 24px}
+.matchSide{display:grid;gap:14px;z-index:1}
+.matchCard{position:relative;min-width:0;min-height:clamp(70px,13vw,100px);border:3px solid #fff;border-radius:20px;background:#e9e2ff;box-shadow:0 4px 0 #bcb1d6;font-size:clamp(34px,7vw,52px);font-weight:850;display:grid;place-items:center}
+.rightSide .matchCard{background:#c7eee2;box-shadow:0 4px 0 #a2ccbd}
+
+.matchCard::after{content:"";position:absolute;top:50%;width:13px;height:13px;border:3px solid #8171ad;background:white;border-radius:50%;transform:translateY(-50%)}
+.leftSide .matchCard::after{right:-9px}.rightSide .matchCard::after{left:-9px}
+.matchCard.selected{outline:3px solid #6750c6;outline-offset:2px}
+.matchCard.matched{color:#275b3b;border-color:#4b9d70;cursor:default}
+.matchLines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.shape{display:block;width:clamp(46px,8vw,68px);height:clamp(46px,8vw,68px)}
+.choice.correct{background:#bceacb}.choice.circled .value{outline:3px solid #3c8760;outline-offset:8px;border-radius:50%}
+.tryAgain{animation:wiggle .25s ease}@keyframes wiggle{50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bodyPicture{width:clamp(64px,12vw,105px);height:clamp(64px,12vw,105px);object-fit:contain;vertical-align:middle}.mirrorLeg{transform:scaleX(-1);margin-left:-25%}.value:has(.bodyPicture){display:inline-flex;align-items:center;justify-content:center}
+
+/* Layout for phones, tablets and larger screens */
+html{min-width:280px}
+body{min-height:100dvh}
+.shell{width:100%;max-width:1040px;padding:clamp(12px,2.5vw,28px) max(clamp(12px,2.5vw,28px),env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(clamp(12px,2.5vw,28px),env(safe-area-inset-left))}
+.top{flex-wrap:wrap}
+.panel{min-width:0}
+#body{min-width:0;overflow-wrap:anywhere}
+#game .row .action{min-height:44px}
+#game .choice{min-width:min(92px,100%);max-width:100%}
+.choices{gap:clamp(8px,2vw,16px)}
+.matchBoard{column-gap:clamp(34px,10vw,120px)}
+.matchCard{padding:8px;overflow:visible}
+.matchCard .value{max-width:100%}
+.videoForm{width:100%}
+.videoForm label{min-width:0;max-width:100%}
+.videoForm input{width:min(320px,100%);min-width:0}
+.videoBox iframe{display:block}
+.bodyPicture{max-width:100%}
+.value:has(.mirrorLeg){max-width:100%}
+footer{overflow-wrap:anywhere}
+@media(max-width:600px){
+ .shell{padding-top:12px}
+ .brand{font-size:clamp(16px,4.7vw,24px)}
+ .pill{padding:8px 12px}
+ .tile{min-height:100px;padding:8px 4px;border-radius:18px}
+ .tile .icon{font-size:clamp(42px,13vw,68px)}
+ #home .hero{padding:8px 0}
+ .mascot{font-size:52px}
+ .panel{padding:12px 10px;border-radius:22px;margin-top:12px}
+ #game .row{gap:6px}
+ #game .action{padding:9px 12px;font-size:16px;border-radius:14px}
+ #game .choice{min-width:64px;min-height:64px;padding:8px}
+ .matchBoard{column-gap:34px;margin:14px auto}
+ .matchSide{gap:10px}
+ .matchCard{min-height:62px;border-radius:14px;font-size:clamp(28px,8vw,42px)}
+ .matchCard::after{width:10px;height:10px;border-width:2px}
+ .leftSide .matchCard::after{right:-7px}.rightSide .matchCard::after{left:-7px}
+ .questionLabel{margin:12px 0;font-size:clamp(19px,5vw,26px)}
+ .syllabusItem{min-height:56px;padding:10px}
+ .videoForm{align-items:stretch;flex-direction:column}
+ .videoForm input{width:100%}
+}
+@media(min-width:601px) and (max-width:900px){
+ .shell{max-width:850px}
+ .tile{min-height:120px}
+ .panel{padding:20px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .shell{padding-top:8px}
+ #home .hero{padding:4px}
+ #home .mascot{font-size:40px}
+ .panel{margin-top:8px;padding:12px}
+ .matchCard{min-height:54px}
+ .trace{height:140px;width:min(220px,100%)}
+ .guide{font-size:90px}
+}
+
+.gkPhoto{display:block;width:clamp(60px,16vw,150px);height:clamp(60px,16vw,150px);object-fit:contain;border-radius:12px;background:#fff}
+.topicPhoto{display:block;width:clamp(52px,10vw,90px);height:clamp(52px,10vw,90px);object-fit:cover;border-radius:16px;margin:0 auto 8px}
+.audioCard{display:grid;justify-items:center;gap:16px;background:#eee5ff;border-radius:22px;padding:clamp(16px,4vw,36px);margin:18px auto;max-width:640px}
+.audioCard audio{width:min(100%,420px)}
+.letterPhoto{display:block;width:clamp(65px,15vw,145px);height:clamp(65px,15vw,145px);object-fit:contain;border-radius:12px;background:#fff}
+.matchCard:has(.letterPhoto){min-height:clamp(80px,17vw,165px)}
+.prompt > .value:has(.letterPhoto),.prompt > .value:has(.gkPhoto){display:flex;justify-content:center;align-items:center;width:100%;margin-inline:auto}
+</style></head><body><main class="shell">
+<header class="top"><div class="brand">🌈 Rainbow Play School</div><div class="pill">⭐ <span id="stars">0</span></div></header>
+<section id="home"><div class="hero"><span class="mascot">🐻</span></div><div class="grid" id="topics"></div><p class="muted" style="text-align:center">Grown-ups: turn on sound for spoken prompts. Trace with a finger or mouse.</p></section>
+<section id="game" class="panel hidden"><div class="row" style="justify-content:space-between"><button class="action soft" id="back">🏠 Home</button><span class="pill" id="progress"></span><button class="action soft" id="speak">🔊 Listen</button></div><div class="bar"><div class="fill" id="fill"></div></div><div id="body"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="action hidden" id="next">➜ Next</button></section>
+
+</main>
+<script src="./assets/voice/manifest.js"></script>
+<script src="./assets/voice/trace-manifest.js"></script>
+<script src="./assets/voice/gk-manifest.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const topics=[['English','🔤','#ffd4e6'],['Math','🔢','#ffe4a2'],['Hindi','🪷','#d9caff'],['Urdu','🌙','#bceee1'],['GK','🌍','#bde8ff'],['Rhymes','🎵','#ffcdbb']];
+let stars=0,round=0,questions=[],current='',locked=false,utter='',lang='en-IN',view='home';
+const pic=[['🍎','Apple','A'],['⚽','Ball','B'],['🐱','Cat','C'],['🐶','Dog','D'],['🐘','Elephant','E'],['🐟','Fish','F'],['🍇','Grapes','G'],['🏠','House','H']];
+const hindi=[['🥭','आम','आ'],['🍇','अंगूर','अ'],['🐪','ऊँट','ऊ'],['🦉','उल्लू','उ'],['🍌','केला','क'],['🕊️','कबूतर','क'],['🐇','खरगोश','ख'],['🐟','मछली','म']];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function choice(prompt,opts,ans,visual='',language='en-IN'){return {type:'choice',prompt,opts,ans,visual,language}}
+function trace(char,language='en-IN'){return {type:'trace',prompt:language==='hi-IN'?'अक्षर पर उंगली चलाएँ':language==='ur-PK'?'حرف پر انگلی چلائیں':'Trace this character',visual:char,language}}
+function match(prompt,left,right,language='en-IN'){return {type:'match',prompt,left,right,language}}
+function build(t){
+if(t==='English'){let p=pic[Math.floor(Math.random()*pic.length)];return shuffle([
+trace('A'),trace('z'),choice('Find the same letter',['B','D','A'],'B','B'),choice('Circle the different letter',['c','c','e'],'e'),choice('Which letter starts this picture?',['A','D','F'],'',p[0]),choice('Fill the missing letter',['D','E','F'],'E','D _ F'),match('Match the same letters',['A','g','H'],['H','A','g']),choice('Fill the missing letter',['f','g','h'],'g','f _ h')
+].map(q=>q.ans===''?choice(q.prompt,[p[2],...shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(x=>x!==p[2])).slice(0,2)].sort(()=>Math.random()-.5),p[2],p[0]):q))}
+if(t==='Math'){let n=1+Math.floor(Math.random()*8);return shuffle([trace(String(1+Math.floor(Math.random()*30))),choice('How many stars?',[String(n),String(n+1),String(n+2)],String(n),'⭐'.repeat(n)),choice('Fill the missing number',['12','13','14'],'13','12 _ 14'),match('Match the same numbers',['3','8','15'],['15','3','8']),match('Match the same shapes',['🔵','🔺','🟨'],['🟨','🔵','🔺']),choice('Find the circle',['🔺','🔵','🟨'],'🔵'),choice('Count after 19',['18','20','21'],'20')])}
+if(t==='Hindi'){return shuffle([trace('अ','hi-IN'),trace('क','hi-IN'),choice('अलग अक्षर चुनें',['क','क','ख'],'ख','','hi-IN'),choice('सही अक्षर चुनें',['आ','अ','उ'],'आ','🥭','hi-IN'),match('अक्षर मिलाएँ',['अ','क','ज'],['ज','अ','क'],'hi-IN'),choice('खरगोश का पहला अक्षर',['ख','क','ज'],'ख','🐇','hi-IN'),choice('अलग अक्षर चुनें',['इ','ई','इ'],'ई','','hi-IN')])}
+if(t==='Urdu'){return shuffle([trace('ا','ur-PK'),trace('ب','ur-PK'),choice('ایک جیسے حرف کو چنیں',['ب','پ','ت'],'پ','پ','ur-PK'),choice('الگ حرف پر گولہ لگائیں',['ا','ا','ب'],'ب','','ur-PK'),match('حرف ملائیں',['ا','ب','پ'],['پ','ا','ب'],'ur-PK'),choice('صحیح حرف چنیں',['ت','ٹ','ث'],'ٹ','ٹ','ur-PK')])}
+if(t==='GK')return gkActivity(6);
+return shuffle([choice('Find the little star',['🌧️','⭐','🍅'],'⭐'),choice('Rain Rain: what falls from clouds?',['🌧️','🐟','🚌'],'🌧️'),choice('10 Little Bus: find the bus',['🚲','🚌','🚂'],'🚌'),choice('Clap your hands! Find hands.',['✋','👂','👀'],'✋'),choice('आहा टमाटर: टमाटर चुनें',['🍌','🍅','🐟'],'🍅','','hi-IN'),choice('मछली: मछली चुनें',['🐱','🐟','🌸'],'🐟','','hi-IN'),choice('Ringa Ringa Roses: find a flower',['🌹','🚌','⭐'],'🌹'),choice('Five little fingers: how many?',['2','5','9'],'5','✋')])
+}
+const voicePrompts={
+ 'Choose a game.':'चलो, एक गेम खेलें!',
+ 'Play the rhyme.':'चलो, राइम सुनें!',
+ 'Well done!':'शाबाश!',
+ 'Trace this character':'उंगली से इस पर ट्रेस करो',
+ 'Match the same letter':'सेम लेटर को मिलाओ',
+ 'Circle the odd letter':'जो अलग लेटर है, उसे चुनो',
+ 'Match the letter with the picture':'लेटर को उसकी पिक्चर से मिलाओ',
+ 'Circle the first letter of the picture':'पिक्चर का पहला लेटर चुनो',
+ 'Write the missing letter':'खाली जगह का लेटर चुनो',
+ 'Match the same shapes':'सेम शेप को मिलाओ',
+ 'Match the same number':'सेम नंबर को मिलाओ',
+ 'Write the missing number':'खाली जगह का नंबर चुनो',
+ 'Find the circle':'सर्कल ढूंढो',
+ 'Find the triangle':'ट्रायंगल ढूंढो',
+ 'Find the square':'स्क्वेयर ढूंढो',
+ 'Where are your eyes?':'अपनी आईज़ ढूंढो',
+ 'Where is your nose?':'अपनी नोज़ ढूंढो',
+ 'Find your hand':'अपना हैंड ढूंढो',
+ 'How many fingers on one hand?':'एक हैंड में कितनी फिंगर्स हैं?',
+ 'What do we walk with?':'हम किससे चलते हैं?',
+ 'Match the same fruits':'सेम फ्रूट्स को मिलाओ',
+ 'What do we hear with?':'हम किससे सुनते हैं?',
+ 'What do we see with?':'हम किससे देखते हैं?',
+ 'What do we smell with?':'हम किससे सूंघते हैं?',
+ 'What do we taste with?':'हम किससे स्वाद चखते हैं?',
+ 'Find the rose':'रोज़ ढूंढो',
+ 'What falls from clouds?':'बादल से क्या गिरता है?',
+ 'Find the bus':'बस ढूंढो',
+ 'Find your hands':'हैंड्स ढूंढो',
+ 'Find the star':'स्टार ढूंढो',
+ 'How many fingers?':'कितनी फिंगर्स हैं?',
+ 'Find the tomato':'टमाटर ढूंढो',
+ 'Find the fish':'फिश ढूंढो'
+};
+const voiceHindi={
+ 'अक्षर पर उंगली चलाएँ':'उंगली से इस लेटर पर ट्रेस करो',
+ 'حرف پر انگلی چلائیں':'उंगली से इस लेटर पर ट्रेस करो',
+ 'अलग अक्षर चुनें':'अलग लेटर चुनो','सही अक्षर चुनें':'सही लेटर चुनो',
+ 'अक्षर मिलाएँ':'सेम लेटर को मिलाओ','खरगोश का पहला अक्षर':'खरगोश का पहला लेटर चुनो',
+ 'ایک جیسے حرف کو چنیں':'सेम लेटर चुनो','الگ حرف پر گولہ لگائیں':'अलग लेटर चुनो',
+ 'حرف ملائیں':'सेम लेटर को मिलाओ','صحیح حرف چنیں':'सही लेटर चुनो'
+};
+Object.assign(voicePrompts,{
+ 'Find the face':'चेहरा ढूंढो','Find the hands':'हाथ ढूंढो','Find the legs':'टाँगें ढूंढो',
+ 'Find the eyes':'आँखें ढूंढो','Find the nose':'नाक ढूंढो',
+ 'What do we touch with?':'हम किससे छूते हैं?',
+ 'Match the same fruits':'सेम फ्रूट्स को मिलाओ',
+ 'Match the same letters':'सेम लेटर्स को मिलाओ',
+ 'Match the same numbers':'सेम नंबर्स को मिलाओ',
+ 'Find the same letter':'सेम लेटर ढूंढो',
+ 'Circle the different letter':'अलग लेटर चुनो',
+ 'Circle the correct letter':'सही लेटर चुनो',
+ 'Which letter starts this picture?':'पिक्चर का पहला लेटर चुनो',
+ 'Fill the missing letter':'खाली जगह का लेटर चुनो',
+ 'Fill the missing number':'खाली जगह का नंबर चुनो',
+ 'How many stars?':'कितने स्टार हैं?',
+ 'Count after 19':'उन्नीस के बाद क्या आता है?',
+ 'Find the little star':'छोटा स्टार ढूंढो',
+ 'Find the bus':'बस ढूंढो',
+ 'Find the star':'स्टार ढूंढो',
+ 'Find the fish':'फिश ढूंढो',
+ 'Find the tomato':'टमाटर ढूंढो'
+});
+let voicePlayer=null,currentTrace=null,currentGKPrompt=null;
+function stopSpeech(){
+ if(voicePlayer){voicePlayer.pause();voicePlayer=null}
+ if('speechSynthesis' in window)speechSynthesis.cancel()
+}
+function say(){
+ stopSpeech();
+ let clip=currentGKPrompt&&window.gkClips&&window.gkClips[currentGKPrompt] || currentTrace&&window.traceClips&&window.traceClips[currentTrace] || window.voiceClips&&window.voiceClips[utter];
+ if(clip){
+  voicePlayer=new Audio('./assets/voice/'+clip);
+  voicePlayer.play().catch(()=>{$('feedback').textContent='🔊 Audio could not play. Please tap Listen again.'});
+  return
+ }
+ if(!('speechSynthesis' in window))return;
+ let u=new SpeechSynthesisUtterance(utter);u.lang=lang;u.rate=.7;u.pitch=1.1;
+ let voices=speechSynthesis.getVoices();
+ u.voice=voices.find(v=>/female|lekha|samantha|heera|priya/i.test(v.name)&&v.lang.startsWith('hi'))||voices.find(v=>v.lang.startsWith('hi'))||null;
+ speechSynthesis.speak(u)
+}
+function setSpeech(s,l){let translated=voicePrompts[s]||voiceHindi[s];if(!translated){let key=Object.keys(voicePrompts).find(k=>s.startsWith(k+' '))||Object.keys(voiceHindi).find(k=>s.startsWith(k+' '));if(key)translated=(voicePrompts[key]||voiceHindi[key])+s.slice(key.length)}utter=translated||s;lang='hi-IN'}
+function home(){stopRhyme();currentTrace=null;currentGKPrompt=null;view='home';$('back').textContent='🏠 Home';stopSpeech();$('home').classList.remove('hidden');$('game').classList.add('hidden')}
+topics.forEach(([name,icon,color])=>{let b=document.createElement('button');b.className='tile';b.style.background=color;b.setAttribute('aria-label',name);b.innerHTML='<span class="icon">'+icon+'</span>'+name;b.onclick=()=>start(name);$('topics').append(b)});
+const writing={
+English:[['Capital letters','ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')],['Small letters','abcdefgh'.split('')]],
+Hindi:[['स्वर',['अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ','अं']],['व्यंजन',['क','ख','ग','घ','ङ','च','छ','ज']]],
+Urdu:[['حروف',['ا','ب','پ','ت','ٹ','ث','ج','چ','ح','خ']]],
+Math:[['Numbers',Array.from({length:30},(_,i)=>String(i+1))]]
+};
+const syllabus={
+ English:['Write A to Z','Write small letters a to h','Match the same letter','Circle the odd letter','Match the letter with picture','Circle the first letter of the picture','Write the missing letter'],
+ Hindi:['Write vowels (अ to अं)','Write consonants (क to ज)','Circle the odd letter','Match the same letter','Match the letter with picture','Circle the first letter of the picture','Color the odd letter'],
+ Urdu:['Write letters (ا to خ)','Match the letters','Recognize the letter','Circle the correct letter','Practice writing letters','Circle the reversed letter'],
+ Math:['Match the same shapes','Match the same number','Write counting 1 to 30','Match the same shape','Shape practice','Write the missing number'],
+ 'GK':['My face','My hands','My legs','Match the same fruits','Where are my body parts?','Body parts practice','Five senses'],
+ Rhymes:['Ringa Ringa Roses','Rain Rain','10 Little Bus','Clap Your Hands','Twinkle Twinkle Little Star','Five Little Fingers','Aaha Tamatar','Machhli Jal Ki Rani Hai']
+};
+function start(t){current=t;menu(t)}
+function menu(t){
+ stopRhyme();currentTrace=null;currentGKPrompt=null; view='menu';$('speak').hidden=true;$('back').textContent='🏠 Home';questions=[];
+ $('home').classList.add('hidden');$('game').classList.remove('hidden');
+ $('progress').textContent=t;$('fill').style.width='0%';$('feedback').textContent='';$('next').classList.add('hidden');
+ let b=$('body');b.replaceChildren();let h=document.createElement('h1');h.textContent=t;b.append(h);
+ let row=document.createElement('div');row.className='syllabus';b.append(row);
+ syllabus[t].forEach((label,i)=>{let el=document.createElement('button');el.className='syllabusItem';el.textContent=(i+1)+'. '+label;el.onclick=()=>t==='Rhymes'?rhymeAudio(i):begin(t,activity(t,i));row.append(el)});
+ setSpeech('Choose a game.','en-IN');
+}
+let activeAudio=null;
+function stopRhyme(){if(activeAudio){activeAudio.pause();activeAudio=null}}
+function rhymeAudio(i){
+ view='audio';$('speak').hidden=true;$('back').textContent='⬅ Back';
+ let b=$('body');b.replaceChildren();let title=document.createElement('h2');title.textContent=syllabus.Rhymes[i];b.append(title);
+ $('progress').textContent='Rhymes';$('next').classList.add('hidden');$('feedback').textContent='';
+ let card=document.createElement('div');card.className='audioCard';b.append(card);
+ let note=document.createElement('p');note.textContent=[6,7].includes(i)?'Spoken verse':[0,1,4].includes(i)?'Spoken traditional rhyme':'Original spoken practice chant';card.append(note);
+ let audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.src='./assets/audio/rhyme-'+i+'.wav';activeAudio=audio;card.append(audio);
+ let play=document.createElement('button');play.className='action';play.textContent='▶ Play';card.append(play);
+ play.onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};
+ audio.onplay=()=>play.textContent='⏸ Pause';audio.onpause=()=>play.textContent='▶ Play';audio.onended=()=>play.textContent='▶ Play';
+ audio.play().catch(()=>{});stopSpeech()
+}
+function gkActivity(i){
+ let faceHandsLegs=['face','hands','legs'];
+ if(i<3){let target=faceHandsLegs[i],label=['face','hands','legs'][i];return Array.from({length:10},()=>choice('Find the '+label,faceHandsLegs,target))}
+ if(i===3){
+  let fruits=['apple','banana','grapes','orange','pineapple','strawberry','watermelon','pear','peach','lemon','pomegranate'];
+  let rounds=[];
+  for(let n=0;n<fruits.length;n+=3){
+   let group=fruits.slice(n,n+3),left=group.map(f=>'fruit:'+f+':a'),right=group.map(f=>'fruit:'+f+':b');
+   right=shuffle(right);
+   if(right[0]==='fruit:'+group[0]+':b')right.push(right.shift());
+   rounds.push({type:'match',prompt:'Match the same fruits',left,right,pairs:Object.fromEntries(group.map(f=>['fruit:'+f+':a','fruit:'+f+':b'])),language:'en-IN'});
+  }
+  return rounds
+ }
+ if(i===4)return [choice('Find the eyes',['eyes','ear','nose'],'eyes'),choice('Find the nose',['nose','mouth','ear'],'nose'),choice('Find the hands',['hands','face','legs'],'hands'),choice('Find the legs',['face','legs','hands'],'legs')];
+ let senses=[choice('What do we see with?',['eyes','ear','nose'],'eyes'),choice('What do we hear with?',['hands','ear','legs'],'ear'),choice('What do we smell with?',['mouth','nose','eyes'],'nose'),choice('What do we taste with?',['nose','mouth','eyes'],'mouth'),choice('What do we touch with?',['hands','ear','legs'],'hands')];
+ return i===5?[...senses,...gkActivity(4)]:senses
+}
+function letterPictureMatch(pairs){
+ return {type:'match',prompt:'Match the letter with the picture',left:pairs.map(p=>p[2]),right:shuffle(pairs.map(p=>p[0])),pairs:Object.fromEntries(pairs.map(p=>[p[2],p[0]])),language:'en-IN'}
+}
+function missingLetters(alphabet){
+ let out=[];for(let i=1;i<alphabet.length-1;i++){let a=alphabet[i-1],v=alphabet[i],c=alphabet[i+1];out.push(choice('Write the missing letter',shuffle([a,v,c]),v,a+' _ '+c))}return out
+}
+function activity(t,i){
+ let upper='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),lower='abcdefgh'.split('');
+ if(t==='English'){
+  if(i===0)return upper.map(x=>trace(x));
+  if(i===1)return lower.map(x=>trace(x));
+  if(i===2)return shuffle([match('Match the same letter',['A','b','C'],['C','A','b']),match('Match the same letter',['D','e','F'],['e','F','D']),match('Match the same letter',['g','h','a'],['a','g','h'])]);
+  if(i===3)return ['A','b','C','d','E','f','G'].map((x,n)=>{let same=x.toLowerCase(),other=upper[(upper.indexOf(x.toUpperCase())+1)%26];let odd=n%2?other.toLowerCase():other;return choice('Circle the odd letter',[same,x.toUpperCase(),odd],odd)});
+  if(i===4)return [letterPictureMatch(pic.slice(0,4)),letterPictureMatch(pic.slice(4))];
+  if(i===5)return pic.map(([emoji,name,l])=>choice('Circle the first letter of the picture',[l, ...shuffle(upper.filter(x=>x!==l)).slice(0,2)],l,emoji));
+  return missingLetters(upper).concat(missingLetters(lower))
+ }
+ if(t==='Hindi'){
+  let vowels=['अ','आ','इ','ई','उ','ऊ','ऋ','ए','ऐ','ओ','औ','अं'],cons=['क','ख','ग','घ','ङ','च','छ','ज'];
+  if(i<2)return (i===0?vowels:cons).map(x=>trace(x,'hi-IN'));
+  if(i===2||i===6)return [choice('Circle the odd letter',['क','क','ख'],'ख','','hi-IN'),choice('Circle the odd letter',['अ','आ','अ'],'आ','','hi-IN')];
+  if(i===3)return [match('Match the same letter',['अ','क','ज'],['ज','अ','क'],'hi-IN')];
+  if(i===4)return [letterPictureMatch(hindi.slice(0,4)),letterPictureMatch(hindi.slice(4,7).filter((p,j)=>j!==1))];
+  return hindi.filter(p=>p[0]!=='🕊️').map(([e,n,l])=>choice('Circle the first letter of the picture',[l,...shuffle([...new Set(hindi.map(p=>p[2]))].filter(x=>x!==l)).slice(0,2)],l,e,'hi-IN'))
+ }
+ if(t==='Urdu'){
+  let letters=['ا','ب','پ','ت','ٹ','ث','ج','چ','ح','خ'];
+  if(i===0||i===4)return letters.map(x=>trace(x,'ur-PK'));
+  if(i===1)return [match('Match the same letter',['ا','ب','پ'],['پ','ا','ب'],'ur-PK'),match('Match the same letter',['ت','ج','ح'],['ح','ت','ج'],'ur-PK')];
+  return letters.slice(1).map((x,n)=>i===5?choice('Circle the odd letter',[letters[n],letters[n],x],x,'','ur-PK'):choice('Circle the correct letter',[x,letters[n],letters[(n+2)%10]],x,x,'ur-PK'))
+ }
+ if(t==='Math'){
+  if(i===0||i===3)return [match('Match the same shapes',['🔵','🔺','🟨'],['🟨','🔵','🔺'])];
+  if(i===1)return [match('Match the same number',['3','8','15'],['15','3','8']),match('Match the same number',['12','20','30'],['30','12','20'])];
+  if(i===2)return Array.from({length:30},(_,n)=>trace(String(n+1)));
+  if(i===4)return [choice('Find the circle',['🔺','🔵','🟨'],'🔵'),choice('Find the triangle',['🔺','🔵','🟨'],'🔺'),choice('Find the square',['🔺','🔵','🟨'],'🟨')];
+  return missingLetters(Array.from({length:30},(_,n)=>String(n+1))).map(q=>({...q,prompt:'Write the missing number'}))
+ }
+ if(t==='GK')return gkActivity(i);
+ let rhymeQs=[choice('Find the rose',['🌹','🚌','⭐'],'🌹'),choice('What falls from clouds?',['🌧️','🐟','🚌'],'🌧️'),choice('Find the bus',['🚲','🚌','🚂'],'🚌'),choice('Find your hands',['✋','👂','👀'],'✋'),choice('Find the star',['🌧️','⭐','🍅'],'⭐'),choice('How many fingers?',['2','5','9'],'5','✋'),choice('Find the tomato',['🍌','🍅','🐟'],'🍅'),choice('Find the fish',['🐱','🐟','🌸'],'🐟')];
+ return [rhymeQs[i]]
+}
+function begin(t,qs){view='play';$('speak').hidden=false;$('back').textContent='⬅ Back';current=t;questions=qs;round=0;$('home').classList.add('hidden');$('game').classList.remove('hidden');render()}
+function chime(){try{let AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let a=new AC();[523,659,784].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.18)});setTimeout(()=>a.close(),800)}catch(e){}}
+function reward(){if(locked)return;locked=true;chime();stars++;$('stars').textContent=stars;$('feedback').textContent='🌟🎉';$('next').classList.remove('hidden')}
+function pictureCue(q){
+ if(q.type==='trace')return '✏️';
+ if(q.type==='match')return '🧩';
+ let p=q.prompt.toLowerCase();
+ if(p.includes('different')||p.includes('अलग')||p.includes('الگ'))return '🔎';
+ if(p.includes('missing'))return '❓';
+ if(p.includes('how many')||p.includes('count after'))return '🔢';
+ if(p.includes('see with'))return '👁️';
+ if(p.includes('hear with'))return '👂';
+ if(p.includes('smell with'))return '👃';
+ if(p.includes('walk with'))return '🚶';
+ if(p.includes('taste with'))return '👅';
+ if(p.includes('first letter')||p.includes('starts this')||p.includes('पहला'))return '🔤';
+ return '👆';
+}
+const pictureNames={'🍎':'Apple','⚽':'Ball','🐱':'Cat','🐶':'Dog','🐘':'Elephant','🐟':'Fish','🍇':'Grapes','🏠':'House','🥭':'आम','🐇':'खरगोश','✋':'hand','⭐':'stars','پ':'پ','ٹ':'ٹ'};
+// Draw consistent shapes at any screen size.
+const shapePaths={
+ '🔵':'<circle cx="50" cy="50" r="35"/>',
+ '🔺':'<path d="M50 13 L90 83 Q92 88 86 88 H14 Q8 88 11 82 L46 15 Q50 9 50 13Z"/>',
+ '🟨':'<rect x="17" y="17" width="66" height="66" rx="9"/>'
+};
+const shapeColors=[
+ ['#54a8f5','#2169b7'],['#ff827b','#cb4845'],['#ffce58','#b57e19'],
+ ['#a789ed','#6944b5'],['#55c9a5','#24866c'],['#f395c7','#b84b87'],
+ ['#ffac61','#bd6520'],['#80cbd7','#368392']
+];
+const letterPhotos={
+ '🍎':['apple','Apple'],'⚽':['ball','Ball'],'🐱':['cat','Cat'],'🐶':['dog','Dog'],
+ '🐘':['elephant','Elephant'],'🐟':['fish','Fish'],'🍇':['grapes','Grapes'],'🏠':['house','House'],
+ '🥭':['mango','Mango'],'🐪':['camel','Camel'],'🦉':['owl','Owl'],'🍌':['banana','Banana'],'🐇':['rabbit','Rabbit']
+};
+const gkPhotoCounts={face:10,hands:10,legs:10,eyes:1,ear:1,nose:1,mouth:1,apple:1,banana:1,grapes:1};
+function renderValue(value,color){
+ let span=document.createElement('span');span.className='value';
+ if(typeof value==='string'&&value.startsWith('fruit:')){
+  let [,fruit,variant]=value.split(':');let img=document.createElement('img');img.className='letterPhoto';img.alt=fruit;
+  img.src='./assets/fruits/'+fruit+'-'+variant+'.jpg';span.append(img);return span
+ }
+ if(letterPhotos[value]){
+  let [file,name]=letterPhotos[value],img=document.createElement('img');img.className='letterPhoto';img.src='./assets/letters/'+file+'.jpg';img.alt=name;span.append(img);return span
+ }
+ if(gkPhotoCounts[value]){
+  let count=gkPhotoCounts[value],n=count===1?1:(round%count)+1;
+  let img=document.createElement('img');img.className='gkPhoto';img.alt=value;img.src='./assets/gk/'+(value==='eyes'?'eye':value)+'-'+String(n).padStart(2,'0')+'.jpg';span.append(img);return span
+ }
+ if(shapePaths[value]){
+  let colors={'🔵':['#51a6f8','#1766c4'],'🔺':['#ff837c','#d64a45'],'🟨':['#ffcf54','#c68a19']};
+  let [fill,stroke]=color||colors[value];span.innerHTML='<svg class="shape" viewBox="0 0 100 100" aria-hidden="true"><g fill="'+fill+'" stroke="'+stroke+'" stroke-width="4" stroke-linejoin="round">'+shapePaths[value]+'</g></svg>';
+ }else span.textContent=value;
+ return span
+}
+function renderMatch(q,body){
+ let board=document.createElement('div');board.className='matchBoard';body.append(board);
+ let lines=document.createElementNS('http://www.w3.org/2000/svg','svg');lines.classList.add('matchLines');lines.setAttribute('aria-hidden','true');board.append(lines);
+ let left=document.createElement('div'),right=document.createElement('div');left.className='matchSide leftSide';right.className='matchSide rightSide';board.append(left,right);
+ let selected=null,done=0,pairs=[],leftButtons=new Map(),rightButtons=new Map();
+ // Each shape card gets a different color, including its matching partner.
+ let shapePalette=shuffle(shapeColors),colorIndex=0;
+ function make(v,col){let el=document.createElement('button');el.className='matchCard';el.append(renderValue(v,shapePaths[v]?shapePalette[colorIndex++ % shapePalette.length]:undefined));col.append(el);return el}
+ function draw(){
+  let bounds=board.getBoundingClientRect();lines.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);lines.replaceChildren();
+  pairs.forEach(([a,b],i)=>{let ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();let x1=ar.right-bounds.left,y1=ar.top+ar.height/2-bounds.top,x2=br.left-bounds.left,y2=br.top+br.height/2-bounds.top;
+   let line=document.createElementNS('http://www.w3.org/2000/svg','path');line.setAttribute('d','M '+x1+' '+y1+' C '+(x1+(x2-x1)*.45)+' '+y1+', '+(x2-(x2-x1)*.45)+' '+y2+', '+x2+' '+y2);line.setAttribute('stroke',['#6750c6','#d27628','#208f78','#c65289'][i%4]);line.setAttribute('stroke-width','5');line.setAttribute('stroke-linecap','round');line.setAttribute('fill','none');lines.append(line)
+  })
+ }
+ q.left.forEach(v=>{let el=make(v,left);leftButtons.set(v,el);el.onclick=()=>{if(el.disabled||locked)return;leftButtons.forEach(x=>x.classList.remove('selected'));selected={v,el};el.classList.add('selected')}});
+ q.right.forEach(v=>{let el=make(v,right);rightButtons.set(v,el);el.onclick=()=>{if(locked||el.disabled||!selected)return;
+  if(v===(q.pairs?q.pairs[selected.v]:selected.v)){
+   let a=selected.el;a.disabled=el.disabled=true;a.classList.remove('selected');a.classList.add('matched');el.classList.add('matched');pairs.push([a,el]);selected=null;done++;draw();$('feedback').textContent='✨';if(done===q.left.length)reward()
+  }else{$('feedback').textContent='💛';el.classList.remove('tryAgain');void el.offsetWidth;el.classList.add('tryAgain')}
+ }});
+ if(typeof ResizeObserver!=='undefined'){let observer=new ResizeObserver(()=>{if(!board.isConnected){observer.disconnect();return}draw()});observer.observe(board)}
+}
+function render(){locked=false;$('feedback').textContent='';$('next').classList.add('hidden');let q=questions[round];currentGKPrompt=current==='GK'?q.prompt:null;currentTrace=q.type==='trace'?q.language+'|'+q.visual:null;$('speak').hidden=q.prompt==='Match the letter with the picture';$('progress').textContent=(round+1)+' / '+questions.length;$('fill').style.width=100*round/questions.length+'%';let body=$('body');body.replaceChildren();setSpeech(q.prompt+(q.visual?' '+(pictureNames[q.visual]||(/^⭐+$/u.test(q.visual)?String([...q.visual].length):q.visual)):'')+(q.type==='match'?'': ''),q.language);
+let title=document.createElement('div');title.className='prompt';title.textContent=pictureCue(q);title.setAttribute('aria-label',q.prompt);let caption=document.createElement('p');caption.className='questionLabel';caption.textContent=Object.keys(voiceHindi).includes(q.prompt)?(q.type==='trace'?'Trace the letter':q.type==='match'?'Match the letters':'Choose the letter'):q.prompt;body.append(caption);stopSpeech();
+if(q.type==='trace'){let box=document.createElement('div');box.className='trace';let g=document.createElement('div');g.className='guide';g.textContent=q.visual;let c=document.createElement('canvas');c.width=560;c.height=360;box.append(g,c);body.append(box);let ctx=c.getContext('2d'),down=false,drawn=0;ctx.strokeStyle='#6544c5';ctx.lineWidth=13;ctx.lineCap='round';function pos(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*560/r.width,(e.clientY-r.top)*360/r.height]}c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);let [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y)};c.onpointermove=e=>{if(!down)return;let [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();drawn++;if(drawn>12)reward()};c.onpointerup=c.onpointercancel=()=>down=false;let clear=document.createElement('button');clear.className='action soft';clear.textContent='↺ Clear';clear.setAttribute('aria-label','Clear');clear.onclick=()=>{ctx.clearRect(0,0,560,360);drawn=0};body.append(clear);setSpeech(q.prompt+' '+q.visual,q.language);return}
+if(q.visual){let v=document.createElement('div');v.className='prompt';if(gkPhotoCounts[q.visual]||letterPhotos[q.visual])v.append(renderValue(q.visual));else v.textContent=q.visual;body.append(v)}
+if(q.type==='match'){renderMatch(q,body);return}
+let choices=document.createElement('div');choices.className='choices';body.append(choices);let optionColors=shuffle(shapeColors);shuffle(q.opts).forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.append(renderValue(v,shapePaths[v]?optionColors[i % optionColors.length]:undefined));b.onclick=()=>{if(locked)return;if(v===q.ans){b.classList.add('correct');if(q.prompt.includes('odd')||q.prompt.includes('Circle'))b.classList.add('circled');reward()}else{b.style.opacity='.5';$('feedback').textContent='💛'}};choices.append(b)})
+}
+$('next').onclick=()=>{if(!locked)return;round++;if(round<questions.length){render();return}currentTrace=null;currentGKPrompt=null;let b=$('body');b.innerHTML='<div class="hero"><span class="mascot">🏆</span><h1>⭐ 🎉 ⭐</h1></div>';$('progress').textContent='Complete';$('fill').style.width='100%';$('feedback').textContent='';$('next').classList.add('hidden');let replay=document.createElement('button');replay.className='action';replay.textContent='🔄 Play again';replay.setAttribute('aria-label','Play again');replay.onclick=()=>menu(current);b.append(replay);setSpeech('Well done!','en-IN');stopSpeech()};
+$('back').setAttribute('aria-label','Home');$('speak').setAttribute('aria-label','Listen');$('next').setAttribute('aria-label','Next');$('back').onclick=()=>{if(view==='play'||view==='audio')menu(current);else home()};$('speak').onclick=say;
+</script></body></html>
